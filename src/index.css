@@ -1,0 +1,201 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Poppins', sans-serif;
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    overflow-x: hidden;
+  }
+}
+
+/* Animação para o botão que aparece após 2 minutos */
+@keyframes bounceIn {
+  from, 20%, 40%, 60%, 80%, to {
+    animation-timing-function: cubic-bezier(0.215, 0.610, 0.355, 1.000);
+  }
+  0% {
+    opacity: 0;
+    transform: scale3d(.3, .3, .3);
+  }
+  20% {
+    transform: scale3d(1.1, 1.1, 1.1);
+  }
+  40% {
+    transform: scale3d(.9, .9, .9);
+  }
+  60% {
+    opacity: 1;
+    transform: scale3d(1.03, 1.03, 1.03);
+  }
+  80% {
+    transform: scale3d(.97, .97, .97);
+  }
+  to {
+    opacity: 1;
+    transform: scale3d(1, 1, 1);
+  }
+}
+
+.animate__bounceIn {
+  animation-name: bounceIn;
+  animation-duration: 0.75s;
+}
+
+@keyframes persuasionProgress {
+  0% {
+    width: 0%;
+  }
+  10% {
+    width: 70%;
+  }
+  30% {
+    width: 85%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+.persuasion-bar {
+  width: 0%;
+  animation: persuasionProgress 300s forwards;
+  animation-timing-function: cubic-bezier(0.9, 0, 0.1, 1);
+}
+
+/* Efeito de brilho */
+@keyframes shine {
+  0% {
+    background-position: -100px;
+  }
+  40%, 100% {
+    background-position: 140px;
+  }
+}
+
+.shine-effect {
+  position: relative;
+  overflow: hidden;
+}
+
+.shine-effect::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    to right, 
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.1) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: rotate(30deg);
+  animation: shine 4s infinite linear;
+}
+
+/* Efeito de pulso */
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(95, 14, 228, 0.5);
+  }
+  70% {
+    box-shadow: 0 0 0 15px rgba(95, 14, 228, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(95, 14, 228, 0);
+  }
+}
+
+.pulse {
+  animation: pulse 2s infinite;
+}
+
+/* Efeito de flutuação */
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.float {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Efeito de partículas de fundo */
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* Efeito de destaque para cards */
+.highlight-card {
+  transition: all 0.3s ease;
+}
+
+.highlight-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 25px -5px rgba(95, 14, 228, 0.2), 0 10px 10px -5px rgba(0, 249, 97, 0.2);
+}
+
+/* Efeito de gradiente animado */
+@keyframes gradientAnimation {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animated-gradient {
+  background: linear-gradient(-45deg, #5F0EE4, #8833ff, #00F961, #33eaff);
+  background-size: 400% 400%;
+  animation: gradientAnimation 15s ease infinite;
+}
+
+/* Efeitos de Botão */
+.btn-glow {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.btn-glow:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0, 249, 97, 0.3);
+}
+
+.btn-glow::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(45deg, rgba(95, 14, 228, 0.5), rgba(0, 249, 97, 0.5));
+  z-index: -1;
+  transition: all 0.4s ease;
+  opacity: 0;
+}
+
+.btn-glow:hover::before {
+  opacity: 1;
+}
